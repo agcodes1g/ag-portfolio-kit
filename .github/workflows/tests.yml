@@ -1,6 +1,6 @@
 name: Tests
 
-# PR and manual only: pushes to main go to cPanel, not through CI.
+# Runs on pull requests and when started by hand.
 on:
   pull_request:
   workflow_dispatch:
