@@ -51,3 +51,9 @@ This is provided as it is. Review it for your own needs before relying on it.
 ## Deploying
 
 Every host is different. [docs/INSTALL.md](docs/INSTALL.md) gives the general steps; [docs/examples/cpanel.yml.example](docs/examples/cpanel.yml.example) is an example for cPanel git deployment.
+
+## Licence
+
+[MIT](LICENSE): free to use and change; keep the licence notice.
+
+<sub>Created by Altiman Gordon</sub>
