@@ -9,7 +9,7 @@ This screen builds your home page. Each card is one block of the page, in the or
 
 ### Switches and layout
 
-- **Shown / Hidden** turns a section on or off. Header and Footer are always shown.
+- The label **Shown** or **Hidden** says how a section is now. The button beside it changes that: orange **Hide** takes the section off the page, green **Show** puts it back. Header and Footer are always shown.
 - **Layout** (on some sections) chooses how it is arranged.
 - The card remembers whether you left its editor open.
 

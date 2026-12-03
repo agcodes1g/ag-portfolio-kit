@@ -62,10 +62,11 @@
           </form>
         @endif
         @if ($section['toggleable'] ?? true)
+          {{-- The status says how it is now; the button says what pressing it will do. --}}
+          <span class="status-pill {{ $section['active'] ? 'is-on' : 'is-off' }}">{{ $section['active'] ? 'Shown' : 'Hidden' }}</span>
           <form method="POST" action="{{ $r('toggle', $key) }}">@csrf
             <input type="hidden" name="active" value="{{ $section['active'] ? '0' : '1' }}">
-            @if ($section['active'])<button class="agui-btn agui-btn-sm agui-btn-success" type="submit">&#10003; Shown</button>
-            @else<button class="agui-btn agui-btn-sm agui-btn-outline" type="submit">Hidden: show it</button>@endif
+            <button class="agui-btn agui-btn-sm {{ $section['active'] ? 'btn-hide' : 'btn-show' }}" type="submit" aria-label="{{ $section['active'] ? 'Hide' : 'Show' }} the {{ $section['label'] }} section">{{ $section['active'] ? 'Hide' : 'Show' }}</button>
           </form>
         @else
           <span class="agui-badge">Always shown</span>
