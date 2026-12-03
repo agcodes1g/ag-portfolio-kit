@@ -72,13 +72,16 @@
         @endif
         @if (! empty($section['slots']))
           @php $isOpen = ! $isPage && \App\Support\HomeSections::isPinnedOpen($key); @endphp
-          <button type="button" class="agui-btn agui-btn-sm edit-toggle js-edit-toggle {{ $isOpen ? 'is-open' : '' }}" aria-expanded="{{ $isOpen ? 'true' : 'false' }}" aria-controls="editor-{{ $key }}"><span class="edit-toggle-closed">&#9998; Edit content</span><span class="edit-toggle-open">&#10005; Close content</span></button>
+          <button type="button" class="agui-btn agui-btn-sm panel-toggle panel-toggle--content js-panel-toggle {{ $isOpen ? 'is-open' : '' }}" aria-expanded="{{ $isOpen ? 'true' : 'false' }}" aria-controls="editor-{{ $key }}"><span class="panel-closed">&#9998; Edit content</span><span class="panel-open">&#10005; Close content</span></button>
+        @endif
+        @if (! empty($section['appearance']))
+          <button type="button" class="agui-btn agui-btn-sm panel-toggle panel-toggle--look js-panel-toggle" aria-expanded="false" aria-controls="look-{{ $key }}"><span class="panel-closed">&#9680; Appearance</span><span class="panel-open">&#10005; Close appearance</span></button>
         @endif
       </div>
     </div>
 
-    @if (! empty($section['slots']) || ! empty($section['notes']))
-      <div class="agui-card-body {{ empty($section['appearance']) && (empty($section['notes']) || $isPage) ? 'is-editor-only' : '' }}">
+    @if (! empty($section['slots']) || ! empty($section['notes']) || ! empty($section['appearance']))
+      <div class="agui-card-body {{ empty($section['notes']) || $isPage ? 'is-editor-only' : '' }}">
         @if (! empty($section['notes']) && ! $isPage)<div class="agui-alert agui-alert-info">{{ $section['notes'] }}</div>@endif
 
         @if (! empty($section['slots']))
@@ -168,8 +171,8 @@
         @endif
 
         @if (! empty($section['appearance']))
-          <details class="js-editor agui-mt-sm">
-            <summary class="agui-btn agui-btn-outline agui-btn-sm js-editor-summary"><span class="js-summary-closed">Appearance</span><span class="js-summary-open">Close appearance</span></summary>
+          <details id="look-{{ $key }}" class="js-editor">
+            <summary>{{ $section['label'] }} appearance</summary>{{-- hidden: opened from the card heading --}}
             @include('admin.home_content.partials.appearance', ['key' => $key, 'roles' => $section['appearance']['roles'] ?? [], 'entry' => $appearanceOf($key), 'action' => $r('appearance', $key)])
           </details>
         @endif
@@ -195,11 +198,24 @@
   });
   var hash = window.location.hash.replace('#', ''), target = hash && document.getElementById('section-' + hash);
   if (target) { var ed = target.querySelector('details.js-editor'); if (ed) ed.open = true; target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  // The Edit / Close button in each card heading drives that card's editor, and follows it when search opens it.
-  document.querySelectorAll('.js-edit-toggle').forEach(function (btn) {
-    var d = document.getElementById(btn.getAttribute('aria-controls'));
+  // The buttons in each card heading open and close that card's panels, one panel at a time. While a panel is open the
+  // heading stays on screen (see admin.css), below the top bar on small screens.
+  var topbar = document.querySelector('.shell-topbar');
+  function stickBelowTopbar() { document.documentElement.style.setProperty('--stick-top', (topbar ? topbar.offsetHeight : 0) + 'px'); }
+  stickBelowTopbar();
+  window.addEventListener('resize', stickBelowTopbar);
+  document.querySelectorAll('.js-panel-toggle').forEach(function (btn) {
+    var d = document.getElementById(btn.getAttribute('aria-controls')), card = btn.closest('.js-section');
     function sync() { btn.classList.toggle('is-open', d.open); btn.setAttribute('aria-expanded', d.open ? 'true' : 'false'); }
-    btn.addEventListener('click', function () { d.open = !d.open; sync(); });
+    btn.addEventListener('click', function () {
+      var opening = !d.open;
+      if (opening) card.querySelectorAll('details.js-editor[open]').forEach(function (other) { other.open = false; });
+      d.open = opening;
+      sync();
+      // Pressed from further down the section: bring the top of the card back into view.
+      var top = topbar ? topbar.offsetHeight : 0;
+      if (card.getBoundingClientRect().top < top) window.scrollBy({ top: card.getBoundingClientRect().top - top - 8 });
+    });
     d.addEventListener('toggle', sync);
     sync();
   });

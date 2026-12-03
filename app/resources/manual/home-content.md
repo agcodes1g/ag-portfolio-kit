@@ -3,7 +3,7 @@ This screen builds your home page. Each card is one block of the page, in the or
 ### Editing a section
 
 1. Find it by scrolling, or use the search box (it also searches field names such as *logo* or *address*).
-2. Press the green **Edit content** button at the top of its card. It turns orange (**Close content**) while the fields are open.
+2. Press the green **Edit content** button at the top of its card. It turns orange (**Close content**) while the fields are open, and the card heading stays on screen as you scroll, so you can close it from anywhere. Opening **Appearance** on the same card closes the fields (what you typed is kept until you leave the page, so press **Save** first if you are done).
 3. Change the fields and press **Save** on that card. Each card saves on its own.
 4. Press *View site* to check.
 

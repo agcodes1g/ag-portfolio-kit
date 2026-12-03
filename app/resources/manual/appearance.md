@@ -1,4 +1,4 @@
-Every section can have its own look. On [Home Page Content](#home-content), press **Appearance** on a card.
+Every section can have its own look. On [Home Page Content](#home-content), press the blue **Appearance** button at the top of a card (it turns orange, **Close appearance**).
 
 | Background | Notes |
 |---|---|

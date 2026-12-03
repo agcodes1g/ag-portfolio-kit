@@ -82,12 +82,17 @@ html.sidebar-collapsed .shell-tools { flex-direction:column; }
 .agui-alert { padding:.8rem 1rem; border-radius:10px; margin-bottom:1rem; border:1px solid; }
 .agui-alert-success { background:#e7f8f0; border-color:#9ee0c3; color:#0b6b49; } .agui-alert-danger { background:#fdecef; border-color:#f3b0bb; color:#9b1c32; } .agui-alert-info { background:#eaf1ff; border-color:#b8cdfa; color:#243f87; }
 .agui-badge { padding:.15rem .6rem; border-radius:999px; background:var(--ash-bg); border:1px solid var(--ash-line); font-size:.8rem; }
-details.js-editor > summary { cursor:pointer; list-style:none; display:inline-flex; } details.js-editor > summary::-webkit-details-marker { display:none; }
-details.js-editor[open] .js-summary-closed, details.js-editor:not([open]) .js-summary-open { display:none; }
-.edit-toggle { background:#15803d; border-color:#15803d; color:#fff; } .edit-toggle:hover { background:#116932; }
-.edit-toggle.is-open { background:#c2410c; border-color:#c2410c; } .edit-toggle.is-open:hover { background:#9a3412; }
-.edit-toggle.is-open .edit-toggle-closed, .edit-toggle:not(.is-open) .edit-toggle-open { display:none; }
-details.js-editor.js-content > summary { display:none; }
+details.js-editor > summary { display:none; } /* opened by the buttons in the card heading */
+.js-section:not(:has(details.js-editor[open])) > .agui-card-header:has(+ .is-editor-only) { border-bottom:0; border-radius:13px; }
+.panel-toggle { color:#fff; }
+.panel-toggle--content { background:#15803d; border-color:#15803d; } .panel-toggle--content:hover { background:#116932; }
+.panel-toggle--look { background:#1d4ed8; border-color:#1d4ed8; } .panel-toggle--look:hover { background:#1e40af; }
+.panel-toggle.is-open { background:#c2410c; border-color:#c2410c; } .panel-toggle.is-open:hover { background:#9a3412; }
+.panel-toggle.is-open .panel-closed, .panel-toggle:not(.is-open) .panel-open { display:none; }
+/* An open section keeps its heading (and Close button) on screen while you scroll through it. */
+.js-section:has(details.js-editor[open]) > .agui-card-header { position:sticky; top:var(--stick-top, 0px); z-index:15; box-shadow:inset 5px 0 0 var(--ash-accent), 0 8px 16px -8px rgba(0,0,0,.35); }
+@media (max-width:700px) { .js-section:has(details.js-editor[open]) > .agui-card-header { padding:.6rem .9rem; }
+  .js-section:has(details.js-editor[open]) > .agui-card-header .agui-form-hint, .js-section:has(details.js-editor[open]) > .agui-card-header form { display:none !important; } }
 .agui-card-body.is-editor-only:not(:has(> details[open])) { display:none; }
 .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
 .stat { display:block; background:var(--ash-card); border:1px solid var(--ash-line); border-radius:14px; padding:1.2rem; text-decoration:none; color:var(--ash-ink); }
