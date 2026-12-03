@@ -12,7 +12,22 @@ A self-hosted portfolio website with a private admin area, built with Laravel. "
 - Up to three admins, two-step sign-in, security headers
 - A searchable manual inside the admin
 
-## Quick start (Docker)
+## Try it with the ready-made image
+
+Needs only Docker. Download [docker-compose.ghcr.yml](docker-compose.ghcr.yml) into an empty folder, then:
+
+```bash
+docker compose -f docker-compose.ghcr.yml up -d
+docker compose -f docker-compose.ghcr.yml logs app      # first start shows your admin sign-in
+```
+
+Open http://localhost:8108 (admin: http://localhost:8108/admin/login). The database, application key, tables, admin account
+and sample content are set up for you. The image is `ghcr.io/agcodes1g/agportfolio-template-laravel-app-shared-version`
+(built for Intel/AMD processors; other computers run it through emulation).
+
+Newer version: add `pull` then `up -d`. Remove everything, including your data: `down -v`. For your own computer only.
+
+## Quick start from the source (to change the code)
 
 ```bash
 cp app/.env-MASTER app/.env      # then set INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD
