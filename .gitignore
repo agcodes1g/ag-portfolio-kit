@@ -1,0 +1,13 @@
+# Secrets: never track real env files. The MASTER template and the example ARE tracked.
+.env
+.env.*
+.env-backup*
+!.env-MASTER
+!.env.example
+**/.env
+**/.env.*
+**/.env-backup*
+!**/.env-MASTER
+!**/.env.example
+*.sql
+*.zip

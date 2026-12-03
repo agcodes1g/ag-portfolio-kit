@@ -1,0 +1,37 @@
+/* ============================================================================
+   brand.css: THE ONE FILE TO RESTYLE THE PUBLIC SITE (no external fonts or CDNs: fully self-contained)
+   Change these tokens and the whole site follows. Per-section backgrounds, text colours and fonts set in
+   Admin -> Home Page Content -> (section) -> Appearance override these for that section only.
+   Dark is the default; html[data-theme=light] swaps the palette (toggle in the header).
+   ============================================================================ */
+:root {
+    --brand-bg:          #07090f;   /* page background */
+    --brand-surface:     #0d1119;   /* alternate sections */
+    --brand-surface-2:   #121826;   /* cards */
+    --brand-ink:         #f3efe6;   /* headings */
+    --brand-ink-mid:     #b9b6ab;   /* body text */
+    --brand-ink-muted:   #7e7b70;
+    --brand-primary:     #c9a227;   /* gold: buttons, highlights */
+    --brand-primary-2:   #e6c35c;   /* lighter gold */
+    --brand-on-primary:  #17130a;   /* text on gold buttons */
+    --brand-line:        rgba(255, 255, 255, .10);
+    --brand-header-bg:   rgba(7, 9, 15, .78);
+    --brand-footer-bg:   #05070b;
+    --brand-radius:      14px;
+    --brand-font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --brand-font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html[data-theme='light'] {
+    --brand-bg:          #faf8f3;
+    --brand-surface:     #f1ede2;
+    --brand-surface-2:   #ffffff;
+    --brand-ink:         #1a1710;
+    --brand-ink-mid:     #4a463a;
+    --brand-ink-muted:   #7d786a;
+    --brand-primary:     #a47f0c;
+    --brand-primary-2:   #c9a227;
+    --brand-on-primary:  #ffffff;
+    --brand-line:        rgba(26, 23, 16, .12);
+    --brand-header-bg:   rgba(250, 248, 243, .85);
+    --brand-footer-bg:   #efe9da;
+}

@@ -1,0 +1,53 @@
+# AG Portfolio Template
+
+A self-hosted portfolio website with a private admin area, built with Laravel. "AG" are the original author's initials: rename it to whatever you like.
+
+## What it does
+
+- Home page made of sections you can switch on and off, edit, and restyle (colour, texture, photo or video backgrounds, fonts)
+- App showcase and a blog with topics and scheduled posts
+- Unlisted sub-portfolio pages, for example one for each job application
+- Contact buttons with icons, a message inbox, email notifications, a daily limit and a blocked-sender list
+- Public, Dev and Private site modes, plus an anti-scraping switch
+- Up to three admins, two-step sign-in, security headers
+- A searchable manual inside the admin
+
+## Quick start (Docker)
+
+```bash
+cp app/.env-MASTER app/.env      # then set INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD
+docker compose up -d --build
+docker exec -it agportfolio-app-2026 php artisan key:generate
+docker exec -it agportfolio-app-2026 php artisan migrate
+docker exec -it agportfolio-app-2026 php artisan db:seed
+docker exec -it agportfolio-app-2026 php artisan storage:link
+docker exec -it agportfolio-app-2026 php artisan db:seed --class=StarterContentSeeder   # optional sample content
+```
+
+Site: http://localhost:8108 · Admin: http://localhost:8108/admin/login
+
+Full steps, running without Docker and hosting notes: [docs/INSTALL.md](docs/INSTALL.md). Changing the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).
+
+## Make it yours
+
+| Change | Where |
+|---|---|
+| Name, text, buttons, menu, icons | Admin -> Home Page Content |
+| Application name | `APP_NAME` in `app/.env` |
+| Browser icons | `app/public/favicon.ico`, `apple-touch-icon.png`, `favicons/` |
+| Colours | `app/public/css/brand.css` |
+| Sample content | `app/database/seeders/StarterContentSeeder.php` |
+| Container names and ports | `docker-compose.yml` |
+
+## Before you put it online
+
+- Set `APP_ENV=production`, `APP_DEBUG=false` and a real `https://` address.
+- Choose your own strong admin password, remove it from `.env` afterwards, and turn on two-step sign-in.
+- The `root` / `root` database password in `docker-compose.yml` is for your own computer only.
+- Run `composer audit` and keep dependencies up to date.
+
+This is provided as it is. Review it for your own needs before relying on it.
+
+## Deploying
+
+Every host is different. [docs/INSTALL.md](docs/INSTALL.md) gives the general steps; [docs/examples/cpanel.yml.example](docs/examples/cpanel.yml.example) is an example for cPanel git deployment.

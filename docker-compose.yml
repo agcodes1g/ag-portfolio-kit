@@ -1,0 +1,79 @@
+# AG Portfolio: local Docker stack (PHP 8.3 + Apache, MySQL 8, phpMyAdmin)
+#
+#   Build:   docker compose build
+#   Start:   docker compose up -d
+#   Stop:    docker compose down            (add -v to also delete the database volume)
+#
+# Ports (change them here if they are already taken):
+#   http://localhost:8108   the app
+#   http://localhost:8109   phpMyAdmin       Server: db · User: root · Password: root
+#
+# Local development credentials only (root / root). The database is NOT published to the host,
+# so it cannot clash with another MySQL on your computer.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: agportfolio-app-2026
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8108:80"
+    volumes:
+      - ./app:/var/www/html:delegated
+      - agportfolio_vendor:/var/www/html/vendor            # vendor lives inside Docker (Linux), not on the Windows folder
+      - agportfolio_node_modules:/var/www/html/node_modules
+    # Laravel reads app/.env (DB_HOST=db etc.). Do NOT pass APP_ENV or DB_* here: real environment variables
+    # would override phpunit.xml and point the tests at the development database.
+    environment:
+      APACHE_LOG_LEVEL: "warn"
+    networks:
+      - agportfolio
+
+  db:
+    image: mysql:8.0
+    container_name: agportfolio-mysql-2026
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: "${DB_DATABASE:-agportfolio}"
+      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-root}"
+    volumes:
+      - agportfolio_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - agportfolio
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin-agportfolio-2026
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      UPLOAD_LIMIT: 100M
+    ports:
+      - "8109:80"
+    networks:
+      - agportfolio
+
+networks:
+  agportfolio:
+    name: agportfolio-2026-network
+
+volumes:
+  agportfolio_mysql_data:
+    name: agportfolio_mysql_data_2026
+  agportfolio_vendor:
+    name: agportfolio_vendor_2026
+  agportfolio_node_modules:
+    name: agportfolio_node_modules_2026

@@ -1,0 +1,43 @@
+# EXAMPLE ONLY - cPanel "Git Version Control" deployment. Skip this file if you host somewhere else.
+#
+# To use it: copy to .cpanel.yml in the repository root, then replace every CAPITAL name:
+#   CPANEL_USER              your hosting account name
+#   TEST_SITE_FOLDER         folder of your test site (its web root must be TEST_SITE_FOLDER/public)
+#   PRODUCTION_SITE_FOLDER   folder of your live site (web root PRODUCTION_SITE_FOLDER/public)
+# Create two cPanel repositories; the live one must have "_production" in its folder name.
+# Create the server .env by hand from app/.env-MASTER. It is never uploaded or overwritten.
+# Pushing to either repository deploys and RUNS MIGRATIONS: try the test site first and back up the live database.
+# Keep ": " (colon + space) out of task lines, or cPanel silently stops there.
+deployment:
+  tasks:
+    - case "$PWD" in *_production*) export DEPLOYPATH=/home/CPANEL_USER/PRODUCTION_SITE_FOLDER/; export LOG=/home/CPANEL_USER/deploy-portfolio-production.log ;; *) export DEPLOYPATH=/home/CPANEL_USER/TEST_SITE_FOLDER/; export LOG=/home/CPANEL_USER/deploy-portfolio-test.log ;; esac
+    - if [ -f "$HOME/.portfolio-deploy.env" ]; then set -a; . "$HOME/.portfolio-deploy.env"; set +a; fi
+    - echo "=== Deploy $(date) from $PWD -> $DEPLOYPATH ===" >> $LOG
+    - for v in 85 84 83; do if [ -x /opt/cpanel/ea-php$v/root/usr/bin/php ]; then export PHP=/opt/cpanel/ea-php$v/root/usr/bin/php; break; fi; done; export PHP=${PHP:-php}
+    - if ! $PHP -r 'exit((int) (PHP_VERSION_ID < 80300));'; then echo "STOP - PHP 8.3+ required, got $($PHP -r 'echo PHP_VERSION;') from $PHP" >> $LOG; exit 1; fi
+    - export COMPOSER_MEMORY_LIMIT=-1
+    - mkdir -p $DEPLOYPATH
+    - echo "step 1 - copy app files" >> $LOG
+    - /bin/rsync -a --include='/.env-MASTER' --include='/.env.example' --exclude='/.env' --exclude='/.env.*' --exclude='/.env-*' --exclude='/.is_production' --exclude='/storage/' --exclude='/public/storage' --exclude='/vendor/' --exclude='/composer.phar' --exclude='/node_modules/' --exclude='/.git/' app/ $DEPLOYPATH >> $LOG 2>&1
+    - echo "step 2 - folders and permissions" >> $LOG
+    - mkdir -p $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/framework/testing $DEPLOYPATH/storage/logs $DEPLOYPATH/storage/app/public $DEPLOYPATH/bootstrap/cache
+    - rm -f $DEPLOYPATH/bootstrap/cache/*.php
+    - chmod 755 $DEPLOYPATH/artisan || true
+    - chmod -R ug+rwX $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache >> $LOG 2>&1 || true
+    - if [ -f $DEPLOYPATH/.env ]; then chmod 600 $DEPLOYPATH/.env; fi
+    - echo "step 3 - composer (needs no .env)" >> $LOG
+    - export COMPOSER_HOME=${COMPOSER_HOME:-/home/CPANEL_USER/.composer}; export COMPOSER_ALLOW_SUPERUSER=1
+    - cd $DEPLOYPATH && if [ ! -f composer.phar ]; then { $PHP -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" || curl -fsSL -o composer-setup.php https://getcomposer.org/installer; } && $PHP composer-setup.php --quiet --no-interaction; rm -f composer-setup.php; fi >> $LOG 2>&1
+    - cd $DEPLOYPATH && [ -f composer.phar ] || { echo "FAILED at step 3 (composer.phar could not be downloaded)" >> $LOG; exit 1; }
+    - cd $DEPLOYPATH && $PHP composer.phar install --no-dev --optimize-autoloader --no-interaction --no-scripts >> $LOG 2>&1 || { echo "FAILED at step 3 (composer install)" >> $LOG; exit 1; }
+    - if [ ! -f $DEPLOYPATH/.env ]; then echo "STOP - vendor installed, but server .env is missing. Create it from .env-MASTER, then deploy again (or run the step 4 commands by hand)." >> $LOG; exit 0; fi
+    - echo "step 4 - laravel" >> $LOG
+    - cd $DEPLOYPATH && if ! grep -Eq '^APP_KEY=["]?base64:[A-Za-z0-9+/]{43}=["]?([[:space:]]*(#.*)?)?$' .env; then echo "STOP - APP_KEY in .env is empty or malformed. Run php artisan key:generate --force on the server, then deploy again." >> $LOG; exit 0; fi
+    - cd $DEPLOYPATH && $PHP artisan package:discover --ansi >> $LOG 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan optimize:clear >> $LOG 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan storage:link --force >> $LOG 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan config:cache >> $LOG 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan view:cache >> $LOG 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan migrate --force >> $LOG 2>&1 || { echo "FAILED at step 4 (migrate)" >> $LOG; exit 1; }
+    # - cd $DEPLOYPATH && $PHP artisan tenant:migrate --path=database/migrations >> $LOG 2>&1 || true
+    - echo "=== Deploy finished $(date) ===" >> $LOG
