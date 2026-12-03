@@ -61,6 +61,12 @@ html.sidebar-collapsed .shell-tools { flex-direction:column; }
 .agui-breadcrumb { color:var(--ash-muted); margin:.25rem 0 0; font-size:.9rem; }
 .agui-card { background:var(--ash-card); border:1px solid var(--ash-line); border-radius:14px; }
 .agui-card-header { padding:1rem 1.25rem; border-bottom:1px solid var(--ash-line); } .agui-card-body { padding:1.25rem; }
+/* Tinted heading with an accent edge, so each new card is easy to spot. Mixed from theme colours: follows light and dark. */
+.agui-card-header { background:color-mix(in srgb, var(--ash-accent) 11%, var(--ash-card)); box-shadow:inset 5px 0 0 var(--ash-accent); border-radius:13px 13px 0 0; }
+.agui-card-header:last-child { border-bottom:0; border-radius:13px; }
+.agui-card-header .agui-form-hint { color:color-mix(in srgb, var(--ash-muted) 65%, var(--ash-ink)); }
+.agui-card-header .help-dot, .agui-card-header .agui-badge { background:var(--ash-card); }
+.agui-card-header .help-dot { color:color-mix(in srgb, var(--ash-accent) 65%, var(--ash-ink)); }
 .agui-mb-sm{margin-bottom:.5rem} .agui-mb-md{margin-bottom:1rem} .agui-mb-lg{margin-bottom:1.5rem} .agui-mt-sm{margin-top:.5rem} .agui-mt-md{margin-top:1rem}
 .agui-form-group { margin-bottom:1rem; } .agui-form-label { display:block; font-weight:600; margin-bottom:.3rem; }
 .agui-form-hint { color:var(--ash-muted); font-size:.85rem; margin:.15rem 0 .5rem; }
