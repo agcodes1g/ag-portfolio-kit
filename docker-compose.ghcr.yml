@@ -13,6 +13,7 @@ name: portfolio-trial
 services:
   app:
     image: ghcr.io/agcodes1g/agportfolio-template-laravel-app-shared-version:latest
+    platform: linux/amd64                      # the image is built for Intel/AMD; Apple Silicon Macs emulate it
     restart: unless-stopped
     depends_on:
       db:
