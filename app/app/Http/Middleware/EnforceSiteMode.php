@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\PortfolioPage;
+use App\Models\ResumeLog;
 use App\Support\SiteMode;
 use Closure;
 use Illuminate\Http\Request;
@@ -38,6 +39,11 @@ class EnforceSiteMode
             return $next($request);
         }
 
+        // The resume button on such a page keeps working too (the request, and the links it creates).
+        if ($this->isBypassResume($request)) {
+            return $next($request);
+        }
+
         return response()
             ->view('public.holding', [
                 'mode' => $mode,
@@ -48,5 +54,17 @@ class EnforceSiteMode
             ->header('X-Robots-Tag', 'noindex, nofollow, noarchive')
             ->header('Referrer-Policy', 'no-referrer')
             ->header('Cache-Control', 'no-store, private');
+    }
+
+    private function isBypassResume(Request $request): bool
+    {
+        $slug = null;
+        if ($request->isMethod('POST') && $request->path() === 'resume/request') {
+            $slug = (string) $request->input('page', '');
+        } elseif ($request->isMethod('GET') && preg_match('#^resume/(?:open|file)/([A-Za-z0-9]{48})$#', $request->path(), $m)) {
+            $slug = (string) ResumeLog::where('token_hash', hash('sha256', $m[1]))->value('page');
+        }
+
+        return $slug && PortfolioPage::live()->where('slug', $slug)->where('bypass_lockdown', true)->exists();
     }
 }

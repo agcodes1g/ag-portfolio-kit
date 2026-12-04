@@ -11,6 +11,7 @@
             ['Home Page Content', 'admin.home_content.index', '&#9998;', true, null],
             ['Apps', 'admin.showcase.index', '&#9638;', true, null],
             ['Blog', 'admin.posts.index', '&#9776;', true, null],
+            ['Resumes', 'admin.resumes.index', '&#9636;', true, null],
             ['Sub-portfolio pages', 'admin.pages.index', '&#10063;', true, null],
         ],
         'Account' => [

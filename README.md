@@ -7,6 +7,7 @@ A self-hosted portfolio website with a private admin area, built with Laravel. "
 - Home page made of sections you can switch on and off, edit, and restyle (colour, texture, photo or video backgrounds, fonts)
 - App showcase and a blog with topics and scheduled posts
 - Unlisted sub-portfolio pages, for example one for each job application
+- Resume button: visitors enter an e-mail, then download, read in the browser or get an expiring link, with versions and an audit log
 - Contact buttons with icons, a message inbox, email notifications, a daily limit and a blocked-sender list
 - Public, Dev and Private site modes, plus an anti-scraping switch
 - Up to three admins, two-step sign-in, security headers

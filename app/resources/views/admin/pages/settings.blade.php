@@ -17,6 +17,12 @@
             <div class="agui-form-group"><label class="agui-form-label">Expires (optional)</label>
                 <input class="agui-form-control" type="datetime-local" name="expires_at" value="{{ old('expires_at', $page->expires_at?->format('Y-m-d\TH:i')) }}">
                 <p class="agui-form-hint">After this date the link stops working. Handy for one-off applications.</p></div>
+            <div class="agui-form-group"><label class="agui-form-label">Resume offered on this page (optional)</label>
+                <select class="agui-form-control" name="resume_id">
+                    <option value="">The live resume</option>
+                    @foreach (\App\Models\Resume::orderByDesc('id')->get() as $r)<option value="{{ $r->id }}" @selected((int) old('resume_id', $page->resume_id) === $r->id)>{{ $r->title }}</option>@endforeach
+                </select>
+                <p class="agui-form-hint">Visitors see it only if you also <strong>Show</strong> the Resume section below.</p></div>
         </div>
         <div class="agui-form-group">
             <label style="display:flex;gap:.5rem;align-items:center;"><input type="checkbox" name="show_home_link" value="1" @checked($page->show_home_link)> Show a "Home" link back to the main portfolio</label>

@@ -158,7 +158,7 @@ textarea.agui-form-control { resize:vertical; }
 .js-bulk:disabled, .is-disabled { opacity:.45; cursor:not-allowed; }
 .msg { margin-bottom:.75rem; } .msg.is-unread { border-left:4px solid var(--ash-accent); }
 .msg-head { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-.msg-who { display:flex; gap:.7rem; align-items:center; }
+.msg-who { display:flex; gap:.7rem; align-items:center; min-width:0; max-width:100%; } .msg-who > span { min-width:0; overflow-wrap:anywhere; }
 .msg-who input, .bulk-all input { width:1.15rem; height:1.15rem; }
 .agui-badge.is-warn { background:#fff3e0; border-color:#f5c98b; color:#8a4b00; }
 .pager { display:flex; gap:.75rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:1rem; }

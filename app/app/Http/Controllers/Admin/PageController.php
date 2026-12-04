@@ -42,6 +42,7 @@ class PageController extends Controller
             'slug' => [...self::SLUG, Rule::unique('portfolio_pages', 'slug')->ignore($page->id)],
             'status' => ['required', 'in:draft,published'],
             'expires_at' => ['nullable', 'date'],
+            'resume_id' => ['nullable', 'integer', 'exists:resumes,id'],
         ]);
 
         $page->fill(['title' => $data['title'], 'slug' => $data['slug']]);
@@ -49,6 +50,9 @@ class PageController extends Controller
         $page->show_home_link = $request->boolean('show_home_link');
         $page->bypass_lockdown = $request->boolean('bypass_lockdown');
         $page->expires_at = $data['expires_at'] ?? null;
+        if ($request->has('resume_id')) {
+            $page->resume_id = $data['resume_id'] ?? null;
+        }
         $page->save();
 
         return back()->with('success', 'Page settings saved.');
@@ -60,6 +64,7 @@ class PageController extends Controller
         $copy = new PortfolioPage(['title' => $page->title.' (copy)', 'slug' => PortfolioPage::suggestSlug($page->title)]);
         $copy->status = 'draft';
         $copy->show_home_link = $page->show_home_link;
+        $copy->resume_id = $page->resume_id;
         $copy->data = $this->copyFiles($page->data ?? []);
         $copy->save();
 

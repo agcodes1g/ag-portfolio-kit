@@ -184,6 +184,23 @@ return [
             'appearance' => ['roles' => ['heading' => 'Heading', 'body' => 'Text']],
         ],
 
+        'resume' => [
+            'label' => 'Resume',
+            'blurb' => 'A button that offers your resume after an e-mail address is entered.',
+            'view'  => 'components.home_page.resume_section',
+            'on_pages' => true,
+            'toggleable' => true, 'default' => false, 'page_default' => false, 'variants' => [],
+            'notes' => 'Upload the files and choose what the button does in Admin -> Resumes.',
+            'slots' => [
+                'resume_eyebrow' => ['label' => 'Small heading', 'input' => 'text'],
+                'resume_heading' => ['label' => 'Heading', 'input' => 'text', 'help' => 'Blank = "Resume".'],
+                'resume_intro'   => ['label' => 'Intro', 'input' => 'textarea'],
+                'resume_button'  => ['label' => 'Button wording', 'input' => 'text', 'help' => 'Blank = wording that matches the chosen action, e.g. "Download resume".'],
+                'resume_notice'  => ['label' => 'Privacy note under the form', 'input' => 'textarea', 'help' => 'Blank = a short note saying the address is recorded.'],
+            ],
+            'appearance' => ['roles' => ['heading' => 'Headings', 'body' => 'Body text']],
+        ],
+
         'contact' => [
             'label' => 'Contact',
             'blurb' => 'Connect buttons (each can be switched on/off, add as many as you like) and an optional message form.',

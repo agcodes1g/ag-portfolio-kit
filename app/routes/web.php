@@ -20,6 +20,11 @@ Route::get('trap/archive', function (\Illuminate\Http\Request $r) {
 Route::view('/', 'home')->middleware('throttle:public-pages')->name('home');
 Route::post('contact', [\App\Http\Controllers\ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
 
+// Resume button: request (e-mail + checks), then an expiring private link.
+Route::post('resume/request', [\App\Http\Controllers\ResumeController::class, 'request'])->middleware('throttle:6,1')->name('resume.request');
+Route::get('resume/open/{token}', [\App\Http\Controllers\ResumeController::class, 'open'])->middleware('throttle:30,1')->where('token', '[A-Za-z0-9]{48}')->name('resume.open');
+Route::get('resume/file/{token}', [\App\Http\Controllers\ResumeController::class, 'file'])->middleware('throttle:60,1')->where('token', '[A-Za-z0-9]{48}')->name('resume.file');
+
 // Showcase + blog pages: blocked when their home section is switched off in Admin -> Home Page Content.
 Route::get('apps', [\App\Http\Controllers\PublicContentController::class, 'apps'])->middleware(['throttle:public-pages', 'section.enabled:showcase'])->name('apps.index');
 Route::get('apps/{slug}', [\App\Http\Controllers\PublicContentController::class, 'app'])->middleware(['throttle:public-pages', 'section.enabled:showcase'])->name('apps.show');
@@ -54,6 +59,18 @@ Route::prefix('admin')->group(function () {
         Route::resource('posts', \App\Http\Controllers\Admin\PostController::class)->except('show')->names('admin.posts');
         Route::post('topics', [\App\Http\Controllers\Admin\TopicController::class, 'store'])->name('admin.topics.store');
         Route::delete('topics/{topic}', [\App\Http\Controllers\Admin\TopicController::class, 'destroy'])->name('admin.topics.destroy');
+
+        // Resumes: versions, what the public button does, audit log
+        $rc = \App\Http\Controllers\Admin\ResumeController::class;
+        Route::get('resumes', [$rc, 'index'])->name('admin.resumes.index');
+        Route::post('resumes', [$rc, 'store'])->name('admin.resumes.store');
+        Route::post('resumes/settings', [$rc, 'settings'])->name('admin.resumes.settings');
+        Route::post('resumes/delete', [$rc, 'destroy'])->name('admin.resumes.destroy');
+        Route::get('resumes/log', [$rc, 'log'])->name('admin.resumes.log');
+        Route::post('resumes/log/delete', [$rc, 'destroyLog'])->name('admin.resumes.log.destroy');
+        Route::put('resumes/{resume}', [$rc, 'update'])->whereNumber('resume')->name('admin.resumes.update');
+        Route::post('resumes/{resume}/live', [$rc, 'makeLive'])->whereNumber('resume')->name('admin.resumes.live');
+        Route::get('resumes/{resume}/file', [$rc, 'file'])->whereNumber('resume')->name('admin.resumes.file');
 
         // Sub-portfolio pages (each has the same section editor as the home page, on its own data)
         Route::get('pages', [\App\Http\Controllers\Admin\PageController::class, 'index'])->name('admin.pages.index');

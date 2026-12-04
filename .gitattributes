@@ -6,3 +6,5 @@
 *.gif binary
 *.ico binary
 *.woff2 binary
+*.ttf binary
+*.pfb binary
