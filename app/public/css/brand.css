@@ -27,9 +27,9 @@ html[data-theme='light'] {
     --brand-surface-2:   #ffffff;
     --brand-ink:         #1a1710;
     --brand-ink-mid:     #4a463a;
-    --brand-ink-muted:   #7d786a;
-    --brand-primary:     #a47f0c;
-    --brand-primary-2:   #c9a227;
+    --brand-ink-muted:   #6b665a;
+    --brand-primary:     #7d6007;   /* deep enough to read as small text on cream */
+    --brand-primary-2:   #8f6f0b;   /* white button text stays readable on it */
     --brand-on-primary:  #ffffff;
     --brand-line:        rgba(26, 23, 16, .12);
     --brand-header-bg:   rgba(250, 248, 243, .85);
