@@ -46,7 +46,7 @@
 @php $targets = \App\Support\LinkTargets::for($sections, $isPage); @endphp
 @foreach ($sections as $key => $section)
   @php $searchText = strtolower($section['label'].' '.($section['blurb'] ?? '').' '.collect($section['slots'] ?? [])->pluck('label')->implode(' ')); @endphp
-  <div id="section-{{ $key }}" class="agui-card agui-mb-lg js-section" data-search="{{ $searchText }}">
+  <div id="section-{{ $key }}" class="agui-card agui-mb-lg js-section" data-search="{{ $searchText }}" data-title="{{ strtolower($section['label'].' '.($section['blurb'] ?? '')) }}">
     <div class="agui-card-header" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
       <div>
         <h3 style="margin:0;"><span style="opacity:.5;font-weight:500;">{{ $loop->iteration }}.</span> {{ $section['label'] }}<a class="help-dot" href="{{ route('admin.manual') }}#section-{{ $key }}" target="_blank" title="Help for this section" aria-label="Help for the {{ $section['label'] }} section">?</a></h3>
@@ -189,9 +189,10 @@
   search.addEventListener('input', function () {
     var q = this.value.trim().toLowerCase(), any = false;
     document.querySelectorAll('.js-section').forEach(function (sec) {
-      var slotHit = false;
-      sec.querySelectorAll('.js-slot').forEach(function (s) { var hit = !q || (s.dataset.search || '').indexOf(q) !== -1; s.hidden = q && !hit; if (hit && q) slotHit = true; });
-      var hit = !q || (sec.dataset.search || '').indexOf(q) !== -1 || slotHit;
+      var slotHit = false, titleHit = !!q && (sec.dataset.title || '').indexOf(q) !== -1;
+      // A search that matches the section itself keeps every field visible; it only narrows fields when it matches them.
+      sec.querySelectorAll('.js-slot').forEach(function (s) { var hit = !q || titleHit || (s.dataset.search || '').indexOf(q) !== -1; s.hidden = q && !hit; if (hit && q && !titleHit) slotHit = true; });
+      var hit = !q || titleHit || (sec.dataset.search || '').indexOf(q) !== -1 || slotHit;
       sec.hidden = !hit; if (hit) any = true;
       if (q && slotHit) { var d = sec.querySelector('details.js-editor'); if (d) d.open = true; }
     });
