@@ -1,6 +1,20 @@
 # AG Portfolio Template
 
-A self-hosted portfolio website with a private admin area, built with Laravel. "AG" are the original author's initials: rename it to whatever you like.
+**Your own portfolio website, with an admin area to run it.** Edit every section, show your projects, write posts and hand out your resume without touching code. You host it, so the content and visitor data stay yours.
+
+"AG" are the original author's initials: rename it to whatever you like.
+
+![Home page in dark mode, filled with sample content](docs/screenshots/home-dark.png)
+
+| Light mode | Admin: home page content |
+|---|---|
+| ![Home page in light mode](docs/screenshots/home-light.png) | ![Admin screen listing the home page sections with edit and hide buttons](docs/screenshots/admin-content.png) |
+
+**[Try it in a few minutes](#try-it-with-the-ready-made-image)** with Docker and one file.
+
+## Built with
+
+PHP 8.3 · Laravel 13 · MySQL 8 · Blade with plain CSS and JavaScript (no Node build step) · Docker (Apache)
 
 ## What it does
 
@@ -22,7 +36,7 @@ docker compose -f docker-compose.ghcr.yml up -d
 docker compose -f docker-compose.ghcr.yml logs app      # first start shows your admin sign-in
 ```
 
-Open http://localhost:8108 (admin: http://localhost:8108/admin/login). The database, application key, tables, admin account
+Open http://localhost:8180 (admin: http://localhost:8180/admin/login). The database, application key, tables, admin account
 and sample content are set up for you. The image is `ghcr.io/agcodes1g/ag-portfolio-kit`
 (built for Intel/AMD processors; other computers run it through emulation).
 
@@ -33,14 +47,14 @@ Newer version: add `pull` then `up -d`. Remove everything, including your data: 
 ```bash
 cp app/.env-MASTER app/.env      # then set INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD
 docker compose up -d --build
-docker exec -it agportfolio-app-2026 php artisan key:generate
-docker exec -it agportfolio-app-2026 php artisan migrate
-docker exec -it agportfolio-app-2026 php artisan db:seed
-docker exec -it agportfolio-app-2026 php artisan storage:link
-docker exec -it agportfolio-app-2026 php artisan db:seed --class=StarterContentSeeder   # optional sample content
+docker exec -it portfolio-kit-app php artisan key:generate
+docker exec -it portfolio-kit-app php artisan migrate
+docker exec -it portfolio-kit-app php artisan db:seed
+docker exec -it portfolio-kit-app php artisan storage:link
+docker exec -it portfolio-kit-app php artisan db:seed --class=StarterContentSeeder   # optional sample content
 ```
 
-Site: http://localhost:8108 · Admin: http://localhost:8108/admin/login
+Site: http://localhost:8180 · Admin: http://localhost:8180/admin/login
 
 Full steps, running without Docker and hosting notes: [docs/INSTALL.md](docs/INSTALL.md). Changing the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).
 
@@ -67,6 +81,10 @@ This is provided as it is. Review it for your own needs before relying on it.
 ## Deploying
 
 Every host is different. [docs/INSTALL.md](docs/INSTALL.md) gives the general steps; [docs/examples/cpanel.yml.example](docs/examples/cpanel.yml.example) is an example for cPanel git deployment.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
