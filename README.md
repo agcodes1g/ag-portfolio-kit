@@ -23,7 +23,7 @@ docker compose -f docker-compose.ghcr.yml logs app      # first start shows your
 ```
 
 Open http://localhost:8108 (admin: http://localhost:8108/admin/login). The database, application key, tables, admin account
-and sample content are set up for you. The image is `ghcr.io/agcodes1g/agportfolio-template-laravel-app-shared-version`
+and sample content are set up for you. The image is `ghcr.io/agcodes1g/ag-portfolio-kit`
 (built for Intel/AMD processors; other computers run it through emulation).
 
 Newer version: add `pull` then `up -d`. Remove everything, including your data: `down -v`. For your own computer only.
