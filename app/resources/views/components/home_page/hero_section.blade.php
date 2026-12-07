@@ -6,7 +6,7 @@
     $eyebrow  = $src->value('hero_eyebrow');
     $lines    = preg_split('/\R/', $src->value('hero_banner', "Building thoughtful,\nmodern software."));
     $first    = array_shift($lines);
-    $lead     = $src->value('hero_subheading', 'Add your introduction in Admin → Home Page Content → Hero.');
+    $lead     = $src->value('hero_subheading');
     $cta1 = $src->single('hero_cta_primary');
     $cta2 = $src->single('hero_cta_secondary');
     $stats = $src->content('hero_stats');
@@ -32,7 +32,7 @@
         <div class="site-hero__copy">
             @if ($eyebrow)<span class="site-eyebrow"><i></i>{{ $eyebrow }}</span>@endif
             <h1>{{ $first }}@foreach ($lines as $l)<br><em>{{ $l }}</em>@endforeach</h1>
-            <p class="site-lead">{{ $lead }}</p>
+            @if ($lead !== '')<p class="site-lead">{{ $lead }}</p>@endif
             <div class="site-hero__ctas">
                 @if ($cta1 && $cta1->heading && ($h = \App\Support\Url::safe($cta1->details ?: '#contact')))<a class="site-btn" href="{{ $h }}">{{ $cta1->heading }}</a>@endif
                 @if ($cta2 && $cta2->heading && ($h = \App\Support\Url::safe($cta2->details ?: '#about')))<a class="site-btn site-btn--ghost" href="{{ $h }}">{{ $cta2->heading }}</a>@endif
