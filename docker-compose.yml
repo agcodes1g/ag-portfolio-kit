@@ -5,24 +5,26 @@
 #   Stop:    docker compose down            (add -v to also delete the database volume)
 #
 # Ports (change them here if they are already taken):
-#   http://localhost:8108   the app
-#   http://localhost:8109   phpMyAdmin       Server: db · User: root · Password: root
+#   http://localhost:8180   the app
+#   http://localhost:8181   phpMyAdmin       Server: db · User: root · Password: root
 #
 # Local development credentials only (root / root). The database is NOT published to the host,
 # so it cannot clash with another MySQL on your computer.
+
+name: portfolio-kit
 
 services:
   app:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    container_name: agportfolio-app-2026
+    container_name: portfolio-kit-app
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "8108:80"
+      - "8180:80"
     volumes:
       - ./app:/var/www/html:delegated
       - agportfolio_vendor:/var/www/html/vendor            # vendor lives inside Docker (Linux), not on the Windows folder
@@ -36,7 +38,7 @@ services:
 
   db:
     image: mysql:8.0
-    container_name: agportfolio-mysql-2026
+    container_name: portfolio-kit-mysql
     restart: unless-stopped
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
@@ -49,12 +51,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 180s          # the very first start creates the database and can be slow
     networks:
       - agportfolio
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin-agportfolio-2026
+    container_name: portfolio-kit-phpmyadmin
     restart: unless-stopped
     depends_on:
       - db
@@ -62,18 +65,18 @@ services:
       PMA_HOST: db
       UPLOAD_LIMIT: 100M
     ports:
-      - "8109:80"
+      - "8181:80"
     networks:
       - agportfolio
 
 networks:
   agportfolio:
-    name: agportfolio-2026-network
+    name: portfolio-kit-network
 
 volumes:
   agportfolio_mysql_data:
-    name: agportfolio_mysql_data_2026
+    name: portfolio_kit_mysql_data
   agportfolio_vendor:
-    name: agportfolio_vendor_2026
+    name: portfolio_kit_vendor
   agportfolio_node_modules:
-    name: agportfolio_node_modules_2026
+    name: portfolio_kit_node_modules

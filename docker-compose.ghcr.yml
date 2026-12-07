@@ -4,7 +4,7 @@
 #   docker compose -f docker-compose.ghcr.yml logs app      # first start shows the admin sign-in
 #   docker compose -f docker-compose.ghcr.yml down          # add -v to also delete the data
 #
-# Site: http://localhost:8108      Admin: http://localhost:8108/admin/login
+# Site: http://localhost:8180      Admin: http://localhost:8180/admin/login
 # Optional settings go in a file named .env beside this one: APP_PORT, INITIAL_ADMIN_EMAIL, INITIAL_ADMIN_PASSWORD,
 # SAMPLE_CONTENT=false, DB_PASSWORD (choose it before the first start).
 
@@ -19,12 +19,12 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${APP_PORT:-8108}:80"      # reachable from this computer only
+      - "127.0.0.1:${APP_PORT:-8180}:80"      # reachable from this computer only
     environment:
       APP_NAME: "AG Portfolio Template"
       APP_ENV: production
       APP_DEBUG: "false"
-      APP_URL: "http://localhost:${APP_PORT:-8108}"
+      APP_URL: "http://localhost:${APP_PORT:-8180}"
       LOG_CHANNEL: stderr
       DB_CONNECTION: mysql
       DB_HOST: db
@@ -58,6 +58,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+      start_period: 180s          # the very first start creates the database and can be slow
 
 volumes:
   database:

@@ -21,7 +21,7 @@ The Laravel application is in `app/`. Everything outside it is local tooling and
    cp app/.env-MASTER app/.env
    ```
 
-2. Edit `app/.env`: set `APP_URL=http://localhost:8108`, `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` (14+ characters). Leave `DB_HOST=db`.
+2. Edit `app/.env`: set `APP_URL=http://localhost:8180`, `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` (14+ characters). Leave `DB_HOST=db`.
 
 3. Build and start:
 
@@ -33,25 +33,25 @@ The Laravel application is in `app/`. Everything outside it is local tooling and
 4. Prepare the application:
 
    ```bash
-   docker exec -it agportfolio-app-2026 php artisan key:generate
-   docker exec -it agportfolio-app-2026 php artisan migrate
-   docker exec -it agportfolio-app-2026 php artisan db:seed
-   docker exec -it agportfolio-app-2026 php artisan storage:link
+   docker exec -it portfolio-kit-app php artisan key:generate
+   docker exec -it portfolio-kit-app php artisan migrate
+   docker exec -it portfolio-kit-app php artisan db:seed
+   docker exec -it portfolio-kit-app php artisan storage:link
    ```
 
 5. Optional example content:
 
    ```bash
-   docker exec -it agportfolio-app-2026 php artisan db:seed --class=StarterContentSeeder
+   docker exec -it portfolio-kit-app php artisan db:seed --class=StarterContentSeeder
    ```
 
 | Address | What |
 |---|---|
-| http://localhost:8108 | the site |
-| http://localhost:8108/admin/login | the admin |
-| http://localhost:8109 | phpMyAdmin (server `db`, user `root`, password `root`) |
+| http://localhost:8180 | the site |
+| http://localhost:8180/admin/login | the admin |
+| http://localhost:8181 | phpMyAdmin (server `db`, user `root`, password `root`) |
 
-The `root` / `root` database password is for local use only. If ports 8108 or 8109, or a container name, are already taken, change them in `docker-compose.yml` (and use your container name in the commands above).
+The `root` / `root` database password is for local use only. If ports 8180 or 8181, or a container name, are already taken, change them in `docker-compose.yml` (and use your container name in the commands above).
 
 Stop with `docker compose down`. Adding `-v` also **deletes the database**.
 
@@ -111,7 +111,7 @@ No queue worker or scheduled task is required.
 ## Run the tests
 
 ```bash
-docker exec -it agportfolio-app-2026 php artisan test      # or: cd app && php artisan test
+docker exec -it portfolio-kit-app php artisan test      # or: cd app && php artisan test
 ```
 
 Tests use an in-memory SQLite database and do not touch your data.

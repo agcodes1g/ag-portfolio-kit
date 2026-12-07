@@ -2,7 +2,7 @@
 # AG Portfolio: container start-up.
 # 1. install PHP dependencies on first start (vendor is a Docker volume, so it starts empty)
 # 2. make sure storage and cache folders are writable
-# It never runs migrations: run them yourself (docker exec -it agportfolio-app-2026 php artisan migrate).
+# It never runs migrations: run them yourself (docker exec -it portfolio-kit-app php artisan migrate).
 set -e
 cd /var/www/html
 
