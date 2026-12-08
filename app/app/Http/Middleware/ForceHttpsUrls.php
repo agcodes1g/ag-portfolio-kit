@@ -19,6 +19,12 @@ class ForceHttpsUrls
     {
         if (str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
+
+            // forceScheme() does not change the request's own address, which Laravel saves as the page to return to after
+            // sign-in. Left as http://, the form-action CSP blocks that redirect and sign-in appears to do nothing.
+            $request->server->set('HTTPS', 'on');
+            $request->headers->set('X-Forwarded-Proto', 'https');
+            $request->headers->remove('X-Forwarded-Port');
         }
 
         return $next($request);

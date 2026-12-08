@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix: sign-in appeared to do nothing until a refresh when `APP_URL` is https but the proxy reports http (for example Cloudflare Flexible SSL)
+- Fix: an empty introduction no longer shows visitors a note meant for the site owner
+
 ## 1.0.0 - 2026-12-07
 
 First tagged release.
