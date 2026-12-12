@@ -1,82 +1,38 @@
-# AG Portfolio: local Docker stack (PHP 8.3 + Apache, MySQL 8, phpMyAdmin)
-#
-#   Build:   docker compose build
-#   Start:   docker compose up -d
-#   Stop:    docker compose down            (add -v to also delete the database volume)
-#
-# Ports (change them here if they are already taken):
-#   http://localhost:8180   the app
-#   http://localhost:8181   phpMyAdmin       Server: db · User: root · Password: root
-#
-# Local development credentials only (root / root). The database is NOT published to the host,
-# so it cannot clash with another MySQL on your computer.
-
 name: portfolio-kit
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
-    container_name: portfolio-kit-app
+    image: ghcr.io/agcodes1g/ag-portfolio-kit:latest
+    container_name: portfolio-web
+    platform: linux/amd64
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     ports:
-      - "8180:80"
+      - "127.0.0.1:${APP_PORT:-8180}:80"
     volumes:
-      - ./app:/var/www/html:delegated
-      - agportfolio_vendor:/var/www/html/vendor            # vendor lives inside Docker (Linux), not on the Windows folder
-      - agportfolio_node_modules:/var/www/html/node_modules
-    # Laravel reads app/.env (DB_HOST=db etc.). Do NOT pass APP_ENV or DB_* here: real environment variables
-    # would override phpunit.xml and point the tests at the development database.
-    environment:
-      APACHE_LOG_LEVEL: "warn"
-    networks:
-      - agportfolio
+      - storage:/var/www/html/storage
 
   db:
     image: mysql:8.0
-    container_name: portfolio-kit-mysql
     restart: unless-stopped
+    container_name: portfolio-db
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
-      MYSQL_DATABASE: "${DB_DATABASE:-agportfolio}"
+      MYSQL_DATABASE: "${DB_DATABASE:-portfolio}"
       MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-root}"
     volumes:
-      - agportfolio_mysql_data:/var/lib/mysql
+      - database:/var/lib/mysql
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 5s
       timeout: 5s
-      retries: 20
-      start_period: 180s          # the very first start creates the database and can be slow
-    networks:
-      - agportfolio
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: portfolio-kit-phpmyadmin
-    restart: unless-stopped
-    depends_on:
-      - db
-    environment:
-      PMA_HOST: db
-      UPLOAD_LIMIT: 100M
-    ports:
-      - "8181:80"
-    networks:
-      - agportfolio
-
-networks:
-  agportfolio:
-    name: portfolio-kit-network
+      retries: 30
+      start_period: 180s
 
 volumes:
-  agportfolio_mysql_data:
-    name: portfolio_kit_mysql_data
-  agportfolio_vendor:
-    name: portfolio_kit_vendor
-  agportfolio_node_modules:
-    name: portfolio_kit_node_modules
+  database:
+  storage:
