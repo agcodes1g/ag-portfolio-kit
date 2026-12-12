@@ -1,93 +1,98 @@
-# AG Portfolio Template
+# Portfolio Template
 
-**Your own portfolio website, with an admin area to run it.** Edit every section, show your projects, write posts and hand out your resume without touching code. You host it, so the content and visitor data stay yours.
+A self-hosted portfolio application with a built-in administration panel for managing page sections, projects, blog posts, contact submissions, and resume access without modifying application code.
 
-"AG" are the original author's initials: rename it to whatever you like.
+![Home page in dark mode populated with sample content](docs/screenshots/home-dark.png)
 
-![Home page in dark mode, filled with sample content](docs/screenshots/home-dark.png)
+| Light Mode | Admin: Home Page Content |
+| --- | --- |
+| ![Home page in light mode](docs/screenshots/home-light.png) | ![Admin screen listing home page sections with edit and visibility controls](docs/screenshots/admin-content.png) |
 
-| Light mode | Admin: home page content |
-|---|---|
-| ![Home page in light mode](docs/screenshots/home-light.png) | ![Admin screen listing the home page sections with edit and hide buttons](docs/screenshots/admin-content.png) |
+## Stack
 
-**[Try it in a few minutes](#try-it-with-the-ready-made-image)** with Docker and one file.
+- **Backend:** PHP 8.3, Laravel 13
+- **Database:** MySQL 8
+- **Frontend:** Blade templates with plain CSS and JavaScript
+- **Runtime:** Docker (Apache)
 
-## Built with
+## Features
 
-PHP 8.3 · Laravel 13 · MySQL 8 · Blade with plain CSS and JavaScript (no Node build step) · Docker (Apache)
+- Toggleable, editable, and restylable home page sections with customizable colors, textures, image or video backgrounds, and typography
+- Application showcase and blog with topics and scheduled publishing
+- Unlisted sub-portfolio pages tailored for specific audiences or job applications
+- Resume distribution with email gate, browser viewing, file download, or expiring links, plus version history and an audit log
+- Configurable contact actions, message inbox, email notifications, daily rate limits, and sender blocklists
+- Public, Dev, and Private site modes alongside an anti-scraping toggle
+- Support for up to three administrators, two-factor authentication, and security headers
+- Built-in searchable documentation manual inside the admin panel
 
-## What it does
+## Quick Start with Docker
 
-- Home page made of sections you can switch on and off, edit, and restyle (colour, texture, photo or video backgrounds, fonts)
-- App showcase and a blog with topics and scheduled posts
-- Unlisted sub-portfolio pages, for example one for each job application
-- Resume button: visitors enter an e-mail, then download, read in the browser or get an expiring link, with versions and an audit log
-- Contact buttons with icons, a message inbox, email notifications, a daily limit and a blocked-sender list
-- Public, Dev and Private site modes, plus an anti-scraping switch
-- Up to three admins, two-step sign-in, security headers
-- A searchable manual inside the admin
-
-## Try it with the ready-made image
-
-Needs only Docker. Download [docker-compose.ghcr.yml](docker-compose.ghcr.yml) into an empty folder, then:
+Download `docker-compose.yml` and `.env.example` into your working directory, then initialize your environment file:
 
 ```bash
-docker compose -f docker-compose.ghcr.yml up -d
-docker compose -f docker-compose.ghcr.yml logs app      # first start shows your admin sign-in
+cp .env.example .env
+docker compose up -d
+docker compose logs -f app
+
 ```
 
-Open http://localhost:8180 (admin: http://localhost:8180/admin/login). The database, application key, tables, admin account
-and sample content are set up for you. The image is `ghcr.io/agcodes1g/ag-portfolio-kit`
-(built for Intel/AMD processors; other computers run it through emulation).
+Open `http://localhost:8180` for the site or `http://localhost:8180/admin/login` for the admin panel. On first startup, the database schema, application key, initial administrator account, and sample content are provisioned automatically, and first-run logs display initial sign-in details when no password is preset. The container image (`ghcr.io/agcodes1g/ag-portfolio-kit`) targets `linux/amd64` and runs via emulation on other architectures.
 
-Newer version: add `pull` then `up -d`. Remove everything, including your data: `down -v`. For your own computer only.
+* **Update image:** `docker compose pull && docker compose up -d`
+* **Stop containers:** `docker compose down`
+* **Stop and remove volumes:** `docker compose down -v`
 
-## Quick start from the source (to change the code)
+This Compose configuration is intended for local development and evaluation.
+
+## Local Development from Source
+| Local APP | http://localhost:8180 |
+| phpMyAdmin   | http://localhost:8181 |
 
 ```bash
-cp app/.env-MASTER app/.env      # then set INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD
+cp app/.env-MASTER app/.env
 docker compose up -d --build
 docker exec -it portfolio-kit-app php artisan key:generate
 docker exec -it portfolio-kit-app php artisan migrate
 docker exec -it portfolio-kit-app php artisan db:seed
 docker exec -it portfolio-kit-app php artisan storage:link
-docker exec -it portfolio-kit-app php artisan db:seed --class=StarterContentSeeder   # optional sample content
+docker exec -it portfolio-kit-app php artisan db:seed --class=StarterContentSeeder
+
 ```
 
-Site: http://localhost:8180 · Admin: http://localhost:8180/admin/login
+Site: `http://localhost:8180` · Admin: `http://localhost:8180/admin/login`
 
-Full steps, running without Docker and hosting notes: [docs/INSTALL.md](docs/INSTALL.md). Changing the code: [docs/DEVELOPING.md](docs/DEVELOPING.md).
+For full installation instructions, bare-metal setups, and code modification workflows, see [docs/INSTALL.md](https://www.google.com/search?q=docs/INSTALL.md) and [docs/DEVELOPING.md](https://www.google.com/search?q=docs/DEVELOPING.md).
 
-## Make it yours
+## Customization
 
-| Change | Where |
-|---|---|
-| Name, text, buttons, menu, icons | Admin -> Home Page Content |
-| Application name | `APP_NAME` in `app/.env` |
-| Browser icons | `app/public/favicon.ico`, `apple-touch-icon.png`, `favicons/` |
-| Colours | `app/public/css/brand.css` |
-| Sample content | `app/database/seeders/StarterContentSeeder.php` |
-| Container names and ports | `docker-compose.yml` |
+| Target | Location |
+| --- | --- |
+| Copy, sections, menus, and icons | Admin -> Home Page Content |
+| Application name | `APP_NAME` in `.env` (or `app/.env` for source builds) |
+| Favicons and app icons | `app/public/favicon.ico`, `apple-touch-icon.png`, `favicons/` |
+| Color tokens | `app/public/css/brand.css` |
+| Seeded sample data | `app/database/seeders/StarterContentSeeder.php` |
+| Ports and container names | `docker-compose.yml` and `.env` |
 
-## Before you put it online
+## Production Checklist
 
-- Set `APP_ENV=production`, `APP_DEBUG=false` and a real `https://` address.
-- Choose your own strong admin password, remove it from `.env` afterwards, and turn on two-step sign-in.
-- The `root` / `root` database password in `docker-compose.yml` is for your own computer only.
-- Run `composer audit` and keep dependencies up to date.
+* Configure `APP_ENV=production`, `APP_DEBUG=false`, and an `https://` `APP_URL`.
+* Assign a strong `INITIAL_ADMIN_PASSWORD` before first boot, remove sensitive credentials from `.env` once provisioned, and enable two-factor authentication.
+* Replace default local database credentials (`root` / `root`) with strong secrets in production environments.
+* Run `composer audit` regularly and keep PHP, Composer, and system packages updated.
 
-This is provided as it is. Review it for your own needs before relying on it.
+This software is provided as-is without warranty. Test and review your configuration before exposing it publicly.
 
-## Deploying
+## Deployment
 
-Every host is different. [docs/INSTALL.md](docs/INSTALL.md) gives the general steps; [docs/examples/cpanel.yml.example](docs/examples/cpanel.yml.example) is an example for cPanel git deployment.
+Deployment steps vary by hosting provider. Review [docs/INSTALL.md](https://www.google.com/search?q=docs/INSTALL.md) for general guidance and [docs/examples/cpanel.yml.example](https://www.google.com/search?q=docs/examples/cpanel.yml.example) for a cPanel Git deployment example.
 
-## Contributing and security
+## Contributing and Security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines. Report security vulnerabilities privately following [SECURITY.md](SECURITY.md).
 
-## Licence
 
-[MIT](LICENSE): free to use and change; keep the licence notice.
+Created by Altiman Gordon
 
-<sub>Created by Altiman Gordon</sub>
+```
