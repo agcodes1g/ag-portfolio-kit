@@ -42,6 +42,7 @@ a { color: inherit; }
 .site-eyebrow { display: inline-block; padding: .3rem .85rem; border: 1px solid var(--brand-line); border-radius: 999px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-primary-2); }
 .site-hero__ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
 .site-hero--centered .site-hero__ctas { justify-content: center; }
+.on-photo .site-btn--ghost { color: #f3efe6; }
 .site-hero__panel { list-style: none; margin: 0; padding: 1.5rem; border-radius: var(--brand-radius); background: color-mix(in srgb, var(--brand-surface) 80%, transparent); border: 1px solid var(--brand-line); backdrop-filter: blur(10px); display: grid; gap: .9rem; }
 .site-hero__panel li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--brand-line); padding-bottom: .8rem; }
 .site-hero__panel li:last-child { border: 0; padding: 0; }

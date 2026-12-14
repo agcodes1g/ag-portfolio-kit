@@ -23,13 +23,17 @@
     $showCard  = $src->enabled('hero_card_show', false) && ($cardTitle || $cardText || $cardImg);
     $showPanel = $variant === 'split' && $stats->isNotEmpty();
     $hasSide   = $showCard || $showPanel;
+
+    // A picture, GIF or video background is darkened, so the outline button needs light text in light mode too.
+    // Textures are not photos (the film-grain one is also a url(...)), hence the mode check.
+    $onPhoto = $w['media'] || ($w['mode'] === 'image' && str_contains($w['style'], 'url('));
 @endphp
 {{-- $w['style'] is built only from validated colours, config textures, a storage path and a whitelisted font: safe raw. --}}
 <section id="hero" class="site-hero site-hero--{{ $variant }} {{ $w['themed'] ? 'is-themed' : '' }}"
          style="{!! $w['style'] !!}{{ $hc ? '--hero-h:'.$hc.';' : '' }}{{ $lc ? '--hero-p:'.$lc.';' : '' }}">
     <x-section-bg-media :mode="$w['mode']" :url="$w['media']" />
     <div class="site-wrap site-hero__grid {{ $hasSide && $variant !== 'centered' ? 'has-side' : '' }}" style="position:relative;z-index:1;">
-        <div class="site-hero__copy">
+        <div class="site-hero__copy{{ $onPhoto ? ' on-photo' : '' }}">
             @if ($eyebrow)<span class="site-eyebrow"><i></i>{{ $eyebrow }}</span>@endif
             <h1>{{ $first }}@foreach ($lines as $l)<br><em>{{ $l }}</em>@endforeach</h1>
             @if ($lead !== '')<p class="site-lead">{{ $lead }}</p>@endif
