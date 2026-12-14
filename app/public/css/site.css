@@ -43,6 +43,15 @@ a { color: inherit; }
 .site-hero__ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
 .site-hero--centered .site-hero__ctas { justify-content: center; }
 .on-photo .site-btn--ghost { color: #f3efe6; }
+/* Over a picture, GIF or video the background is darkened, so use the dark-mode text colours in light mode too.
+   Same values as dark mode; colours chosen in the section's Appearance panel (--hero-h, --hero-p) still win. */
+.site-hero .on-photo h1 { color: var(--hero-h, #f3efe6); }
+.site-hero .on-photo h1 em { color: #c9a227; }
+.site-hero .on-photo .site-lead { color: var(--hero-p, #b9b6ab); }
+html[data-theme='light'] .site-hero .on-photo .site-eyebrow { color: #e6c35c; }
+.site-hero .on-photo .site-stats { border-top-color: rgba(255, 255, 255, .10); }
+.site-hero .on-photo .site-stats b { color: #c9a227; }
+.site-hero .on-photo .site-stats span { color: #7e7b70; }
 .site-hero__panel { list-style: none; margin: 0; padding: 1.5rem; border-radius: var(--brand-radius); background: color-mix(in srgb, var(--brand-surface) 80%, transparent); border: 1px solid var(--brand-line); backdrop-filter: blur(10px); display: grid; gap: .9rem; }
 .site-hero__panel li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--brand-line); padding-bottom: .8rem; }
 .site-hero__panel li:last-child { border: 0; padding: 0; }

@@ -4,7 +4,7 @@
 
 - Fix: sign-in appeared to do nothing until a refresh when `APP_URL` is https but the proxy reports http (for example Cloudflare Flexible SSL)
 - Fix: an empty introduction no longer shows visitors a note meant for the site owner
-- Fix: in light mode the hero outline button is readable over a picture, GIF or video background
+- Fix: in light mode the hero name, introduction, badge, numbers and outline button are readable over a picture, GIF or video background
 
 ## 1.0.0 - 2026-12-07
 
